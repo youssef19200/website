@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUB42 — Community Asks 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a08;
+    --surface: #131310;
+    --surface2: #1c1c18;
+    --border: #2a2a24;
+    --accent: #c8f53a;
+    --accent2: #f5c83a;
+    --text: #f0ede6;
+    --text-muted: #7a7a6e;
+    --text-dim: #3a3a32;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  header {
+    position: relative;
+    padding: 80px 60px 100px;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,245,58,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(52px, 8vw, 100px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    max-width: 800px;
+  }
+  h1 span { color: var(--accent); }
+
+  .header-meta {
+    margin-top: 40px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .header-desc {
+    max-width: 480px;
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .disclaimer {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-dim);
+    font-style: italic;
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+  }
+
+  .header-stats { display: flex; gap: 48px; }
+
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .filter-bar {
+    padding: 20px 60px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-right: 8px;
+  }
+
+  .pill {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .pill:hover, .pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    font-weight: 500;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 0;
+  }
+
+  .card {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 40px;
+    position: relative;
+    transition: background 0.3s;
+    display: flex;
+    flex-direction: column;
+    animation: fadeUp 0.5s ease both;
+  }
+  .card:hover { background: var(--surface); }
+  .card:hover .card-number { color: var(--accent); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card:nth-child(1)  { animation-delay: 0.05s; }
+  .card:nth-child(2)  { animation-delay: 0.10s; }
+  .card:nth-child(3)  { animation-delay: 0.15s; }
+  .card:nth-child(4)  { animation-delay: 0.20s; }
+  .card:nth-child(5)  { animation-delay: 0.25s; }
+  .card:nth-child(6)  { animation-delay: 0.30s; }
+  .card:nth-child(7)  { animation-delay: 0.35s; }
+  .card:nth-child(8)  { animation-delay: 0.40s; }
+  .card:nth-child(9)  { animation-delay: 0.45s; }
+  .card:nth-child(10) { animation-delay: 0.50s; }
+  .card:nth-child(11) { animation-delay: 0.55s; }
+  .card:nth-child(12) { animation-delay: 0.60s; }
+  .card:nth-child(13) { animation-delay: 0.65s; }
+  .card:nth-child(14) { animation-delay: 0.70s; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .card-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dim);
+    transition: color 0.3s;
+    letter-spacing: 0.05em;
+  }
+  .sector-badge {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .company-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+  .company-tagline {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .ask-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 24px;
+    flex: 1;
+  }
+  .ask-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .ask-text {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  .card-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .link-website {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--bg);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 18px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .link-website:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  .link-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    padding: 10px 18px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .link-email:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  .email-display {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: monospace;
+    opacity: 0.6;
+    word-break: break-all;
+    margin-top: 6px;
+    width: 100%;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .footer-brand span { color: var(--accent); }
+  .footer-note { font-size: 12px; color: var(--text-muted); max-width: 500px; }
+
+  .card.hidden { display: none; }
+
+  @media (max-width: 768px) {
+    header { padding: 48px 24px 60px; }
+    .filter-bar { padding: 16px 24px; }
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 28px 24px; }
+    .header-stats { gap: 24px; }
+    footer { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">HUB42 Tech Community · Cairo 2025</div>
+  <h1>Community<br><span>Asks</span></h1>
+  <div class="header-meta">
+    <div>
+      <p class="header-desc">
+        Cairo's most exciting tech companies — all based in our co-working space — each have one specific ask. A partnership, resource, or connection that could unlock their next chapter. Read, connect, and make it happen.
+      </p>
+      <p class="disclaimer">Note: Company "asks" are illustrative samples for demo purposes. Replace with each company's real ask before publishing.</p>
+    </div>
+    <div class="header-stats">
+      <div class="stat">
+        <div class="stat-num">14</div>
+        <div class="stat-label">Companies</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Sectors</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="filter-bar">
+  <span class="filter-label">Filter by</span>
+  <button class="pill active" onclick="filter('all', this)">All</button>
+  <button class="pill" onclick="filter('fintech', this)">Fintech</button>
+  <button class="pill" onclick="filter('healthtech', this)">Healthtech</button>
+  <button class="pill" onclick="filter('edtech', this)">Edtech</button>
+  <button class="pill" onclick="filter('saas', this)">SaaS</button>
+  <button class="pill" onclick="filter('ecommerce', this)">E-Commerce</button>
+  <button class="pill" onclick="filter('logistics', this)">Logistics</button>
+</div>
+
+<div class="grid" id="grid">
+
+  <div class="card" data-sector="fintech">
+    <div class="card-top"><span class="card-number">01</span><span class="sector-badge">Fintech</span></div>
+    <div class="company-name">Paymob</div>
+    <div class="company-tagline">Omnichannel payments for 350,000+ merchants across MENA</div>
+    <div class="ask-block">
+      <div class="ask-label">Their Ask</div>
+      <div class="ask-text">Looking to partner with large retail chains and franchise networks that want to upgrade their POS infrastructure. Full omnichannel stack — cards, QR, wallets, BNPL — with fast enterprise onboarding and a dedicated support team.</div>
+    </div>
+    <div class="card-links">
+      <a href="https://paymob.com" target="_blank" class="link-website">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>paymob.com
+      </a>
+      <a href="mailto:merchant.support@paymob.com" class="link-email">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>Email Team
+      </a>
+      <span class="email-display">merchant.support@paymob.com</span>
+    </div>
+  </div>
+
+  <div class="card" data-sector="healthtech">
+    <div class="card-top"><span class="card-number">02</span><span class="sector-badge">Healthtech</span></div>
+    <div class="company-name">Vezeeta</div>
+    <div class="company-tagline">Digital healthcare booking and patient management across MENA</div>
+    <div class="ask-block">
+      <div class="ask-label">Their Ask</div>
+      <div class="ask-text">Seeking hospital group partners and insurance companies to integrate our appointment booking and e-prescription platform. We handle patient flow digitization end-to-end and can white-label the solution for large networks.</div>
+    </div>
+    <div class="card-links">
+      <a href="https://vezeeta.com" target="_blank" class="link-website">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>vezeeta.com
+      </a>
+      <a href="mailto:info@vezeeta.com" class="link-email">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>Email Team
+      </a>
+      <span class="email-display">info@vezeeta.com</span>
+    </div>
+  </div>
+
+  <div class="card" data-sector="logistics">
+    <div class="card-top"><span class="card-number">03</span><span class="sector-badge">Logistics</span></div>
+    <div class="company-name">Bosta</div>
+    <div class="company-tagline">Tech-enabled last-mile courier for e-commerce businesses</div>
+    <div class="ask-block">
+      <div class="ask-label">Their Ask</div>
+      <div class="ask-text">Looking to connect with high-volume e-commerce brands (1,000+ shipments/month) who want better delivery SLAs. Also seeking warehouse operators in Delta and Upper Egypt to expand regional coverage hubs.</div>
+    </div>
+    <div class="card-links">
+      <a href="https://bosta.co" target="_blank" class="link-website">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>bosta.co
+      </a>
+      <a href="mailto:support@bosta.co" class="link-email">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>Email Team
+      </a>
+      <span class="email-display">support@bosta.co</span>
+    </div>
+  </div>
+
+  <div class="card" data-sector="saas">
+    <div class="card-top"><span class="card-number">04</span><span class="sector-badge">Proptech</span></div>
+    <div class="company-name">Nawy</div>
+    <div class="company-tagline">Africa's largest proptech — AI-powered real estate brokerage</div>
+    <div class="ask-block">
+      <div class="ask-label">Their Ask</div>
+      <div class="ask-text">Seeking introductions to real estate developers launching new compounds in 2025–2026 who want to distribute inventory digitally. We bring qualified buyers, data-driven pricing tools, and handle the full digital sales cycle.</div>
+    </div>
+    <div class="card-links">
+      <a href="https://nawy.com" target="_blank" class="link-website">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>nawy.com
+      </a>
+      <a href="mailto:info@nawy.com" class="link-email">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>Email Team
+      </a>
+      <span class="email-display">info@nawy.com</span>
+    </div>
+  </div>
+
+  <div class="card" data-sector="logistics">
+    <div class="card-top"><span class="card-number">05</span><span class="sector-badge">Logistics</span></div>
+    <div class="company-name">ShipBlu</div>
+    <div class="company-tagline">E-commerce fulfillment and intelligent delivery network</div>
+    <div class="ask-block">
+      <div class="ask-label">Their Ask</div>
+      <div class="ask-text">Looking for e-commerce platforms and aggregators to integrate our fulfillment API. Especially keen on cross-border partnerships with GCC-based marketplaces that want to offer Egypt as a sourcing destination.</div>
+    </div>
+    <div class="card-links">
+      <a href="https://shipblu.com" target="_blank" class="link-website">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>shipblu.com
+      </a>
+      <a href="mailto:hello@shipblu.com" class="link-email">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>Email Team
+      </a>
+      <span class="email-display">hello@shipblu.com</span>
+    </div>
+  </div>
+
+  <div class="card" data-sector="saas">
+    <div class="card-top"><span class="card-number">06</span><span class="sector-badge">SaaS / CPaaS</span></div>
+    <div class="company-name">Cequens</div>
+    <div class="company-tagline">Cloud communications platform — SMS, voice & AI messaging for MENA</div>
+    <div class="ask-block">
+      <div class="ask-label">Their Ask</div>
+      <div class="ask-text">Actively seeking reseller and white-label partners in East Africa and the Levant. We provide the full CPaaS stack; partners bring local relationships. Revenue share model with strong margins and dedicated technical onboarding.</div>
+    </div>
+    <div class="card-links">
+      <a href="https://cequens.com" target="_blank" class="link-website">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>cequens.com
+      </a>
+      <a href="mailto:info@cequens.com" class="link-email">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>Email Team
+      </a>
+      <span class="email-display">info@cequens.com</span>
+    </div>
+  </div>
+
+  <div class="card" data-sector="ecommerce">
+    <div class="card-top"><span class="card-number">07</span><span class="sector-badge">E-Commerce</span></div>
+    <div class="company-name">Breadfast</div>
+    <div class="company-tagline">Cairo's on-demand grocery and fresh goods delivery</div>
+    <div class="ask-block">
+      <div class="ask-label">Their Ask</div>
+      <div class="ask-text">Looking for local FMCG producers and artisan food brands interested in reaching 500,000+ active customers. We handle warehousing, fulfillment, and last-mile — the brand just needs to supply us consistently with quality product.</div>
+    </div>
+    <div class="card-links">
+      <a href="https://breadfast.com" target="_blank" class="link-website">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>breadfast.com
+      </a>
+      <a href="mailto:hello@breadfast.com" class="link-email">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>Email Team
+      </a>
+      <span class="email-display">hello@breadfast.com</span>
+    </div>
+  </div>
+
+  <div class="card" data-sector="saas">
+    <div class="card-top"><span class="card-number">08</span><span class="sector-badge">HR Tech</span></div>
+    <div class="company-name">Wuzzuf</div>
+    <div class="company-tagline">Egypt's leading job marketplace with 1.5M+ CVs</div>
+    <div class="ask-block">
+      <div class="ask-label">Their Ask</div>
+      <div class="ask-text">Seeking corporate clients in manufacturing, retail, and banking to pilot our AI-powered bulk recruitment module — designed for hiring 100+ employees simultaneously with automated screening, skills matching, and structured interviews.</div>
+    </div>
+    <div class="card-links">
+      <a href="https://wuzzuf.net" target="_blank" class="link-website">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>wuzzuf.net
+      </a>
+      <a href="mailto:info@wuzzuf.net" class="link-email">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>Email Team
+      </a>
+      <span class="email-display">info@wuzzuf.net</span>
+    </div>
+  </div>
+
+  <div class="card" data-sector="healthtech">
+    <div class="card-top"><span class="card-number">09</span><span class="sector-badge">Healthtech</span></div>
+    <div class="company-name">Rology</div>
+    <div class="company-tagline">AI-powered radiology diagnostics for underserved hospitals</div>
+    <div class="ask-block">
+      <div class="ask-label">Their Ask</div>
+      <div class="ask-text">Looking for a Series A lead investor with healthcare or deep tech focus. Validated clinical outcomes across 8 hospitals, 40%+ reduction in diagnostic turnaround time, and strong MOH interest for a potential national rollout.</div>
+    </div>
+    <div class="card-links">
+      <a href="https://rology.io" target="_blank" class="link-website">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>rology.io
+      </a>
+      <a href="mailto:info@rology.io" class="link-email">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>Email Team
+      </a>
+      <span class="email-display">info@rology.io</span>
+    </div>
+  </div>
+
+  <div class="card" data-sector="saas">
+    <div class="card-top"><span class="card-number">10</span><span class="sector-badge">SaaS</span></div>
+    <div class="company-name">Gameball</div>
+    <div class="company-tagline">Customer loyalty and gamification platform for growth marketers</div>
+    <div class="ask-block">
+      <div class="ask-label">Their Ask</div>
+      <div class="ask-text">Seeking a strategic partnership with a regional e-commerce platform or payment gateway to bundle our loyalty solution at checkout. Also looking for a head of sales in UAE with existing retail and telecom relationships.</div>
+    </div>
+    <div class="card-links">
+      <a href="https://gameball.co" target="_blank" class="link-website">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>gameball.co
+      </a>
+      <a href="mailto:support@gameball.co" class="link-email">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>Email Team
+      </a>
+      <span class="email-display">support@gameball.co</span>
+    </div>
+  </div>
+
+  <div class="card" data-sector="edtech">
+    <div class="card-top"><span class="card-number">11</span><span class="sector-badge">Edtech</span></div>
+    <div class="company-name">Nagwa</div>
+    <div class="company-tagline">Digital K-12 learning content and tools in Arabic & English</div>
+    <div class="ask-block">
+      <div class="ask-label">Their Ask</div>
+      <div class="ask-text">Looking for private school networks (50+ branches) to adopt our digital curriculum resources. We co-create localized content for any national curriculum and offer full LMS integration with zero additional IT cost.</div>
+    </div>
+    <div class="card-links">
+      <a href="https://nagwa.com" target="_blank" class="link-website">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>nagwa.com
+      </a>
+      <a href="mailto:info@nagwa.com" class="link-email">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>Email Team
+      </a>
+      <span class="email-display">info@nagwa.com</span>
+    </div>
+  </div>
+
+  <div class="card" data-sector="ecommerce">
+    <div class="card-top"><span class="card-number">12</span><span class="sector-badge">E-Commerce</span></div>
+    <div class="company-name">Homzmart</div>
+    <div class="company-tagline">Online marketplace for home furniture, décor & lifestyle</div>
+    <div class="ask-block">
+      <div class="ask-label">Their Ask</div>
+      <div class="ask-text">Looking to onboard 200+ local furniture manufacturers and home goods suppliers. Zero commission for the first 6 months, full marketing support, and access to 800K+ active shoppers. Priority: factories in 10th of Ramadan and Damietta.</div>
+    </div>
+    <div class="card-links">
+      <a href="https://homzmart.com" target="_blank" class="link-website">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>homzmart.com
+      </a>
+      <a href="mailto:support@homzmart.com" class="link-email">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>Email Team
+      </a>
+      <span class="email-display">support@homzmart.com</span>
+    </div>
+  </div>
+
+  <div class="card" data-sector="fintech">
+    <div class="card-top"><span class="card-number">13</span><span class="sector-badge">Fintech / HR</span></div>
+    <div class="company-name">Paynas</div>
+    <div class="company-tagline">Digital payroll and prepaid cards for Egypt's workforce</div>
+    <div class="ask-block">
+      <div class="ask-label">Their Ask</div>
+      <div class="ask-text">Seeking introductions to CFOs or HR directors at mid-size companies (200–2,000 employees) looking to eliminate cash payroll. 60-day free pilot, full CBE-compliant infrastructure, and a white-labeled employee app included.</div>
+    </div>
+    <div class="card-links">
+      <a href="https://paynas.io" target="_blank" class="link-website">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>paynas.io
+      </a>
+      <a href="mailto:hello@paynas.io" class="link-email">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>Email Team
+      </a>
+      <span class="email-display">hello@paynas.io</span>
+    </div>
+  </div>
+
+  <div class="card" data-sector="saas">
+    <div class="card-top"><span class="card-number">14</span><span class="sector-badge">SaaS</span></div>
+    <div class="company-name">Wuilt</div>
+    <div class="company-tagline">No-code website and store builder for Arabic-speaking SMEs</div>
+    <div class="ask-block">
+      <div class="ask-label">Their Ask</div>
+      <div class="ask-text">Looking for telecom operators or banks with large SME client bases to bundle our platform as a value-added service. Also seeking angel investors for a $300K bridge round to accelerate expansion into Saudi Arabia and Morocco.</div>
+    </div>
+    <div class="card-links">
+      <a href="https://wuilt.com" target="_blank" class="link-website">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>wuilt.com
+      </a>
+      <a href="mailto:hello@wuilt.com" class="link-email">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>Email Team
+      </a>
+      <span class="email-display">hello@wuilt.com</span>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-brand">HUB<span>42</span></div>
+  <div class="footer-note">Cairo Tech Community · 2025 Cohort · Company "asks" are illustrative — replace with each team's real ask before publishing to event attendees.</div>
+</footer>
+
+<script>
+  function filter(sector, btn) {
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card').forEach(card => {
+      card.classList.toggle('hidden', sector !== 'all' && card.dataset.sector !== sector);
+    });
+  }
+</script>
+</body>
+</html>
